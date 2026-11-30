@@ -58,7 +58,7 @@ function route() {
   }
   practiceLink.hidden = page !== practice;
   practiceLink.href = evidence ? "#/practice" : "#/practice/evidence";
-  practiceLink.textContent = evidence ? "返回实践图解" : "查看课堂证据";
+  practiceLink.textContent = evidence ? "返回现场照片" : "查看课堂证据";
   if (!controls.hidden) {
     const previous = pages[index - 1];
     const next = pages[(index + 1) % pages.length];
@@ -142,7 +142,13 @@ function showMetric(index) {
 metricButtons.forEach((button, index) => button.addEventListener("click", () => showMetric(index)));
 showMetric(0);
 
-const photos = practicePhotos;
+const photos = [
+  ...practicePhotos,
+  {file:"nanfeng",caption:"广东南丰 · 课堂实践",source:"答辩 PPT 第 17 页"},
+  {file:"hezhang",caption:"贵州毕节赫章 · 送教实践",source:"答辩 PPT 第 17 页"},
+  {file:"lesson-a",caption:"《智慧农业》 · 课堂观察",source:"答辩 PPT 第 14 页"},
+  {file:"lesson-b",caption:"《智慧农业》 · 授课现场",source:"答辩 PPT 第 14 页"}
+];
 const stage = document.querySelector("#slides");
 const photoIndex = document.querySelector("#photo-index");
 const dialog = document.querySelector("#photo-dialog");

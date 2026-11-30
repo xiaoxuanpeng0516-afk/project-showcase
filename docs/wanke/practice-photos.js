@@ -1,32 +1,24 @@
 const practicePhotos = [
-  {
-    "file": "lesson-a",
-    "caption": "南丰课堂证据",
-    "source": "项目公开图解"
-  },
-  {
-    "file": "lesson-b",
-    "caption": "赫章课堂证据",
-    "source": "项目公开图解"
-  },
-  {
-    "file": "course-material",
-    "caption": "《智慧农业》课程任务界面",
-    "source": "项目公开图解"
-  },
-  {
-    "file": "practice-evidence",
-    "caption": "从问卷到访谈",
-    "source": "项目公开图解"
-  },
-  {
-    "file": "hezhang",
-    "caption": "贵州赫章",
-    "source": "项目公开图解"
-  },
-  {
-    "file": "nanfeng",
-    "caption": "广东南丰",
-    "source": "项目公开图解"
-  }
+  {"file": "practice/01", "caption": "广东南丰 · 课堂教学", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/02", "caption": "广东南丰 · 实践合影", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/03", "caption": "广东南丰 · 实践合影（二）", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/04", "caption": "贵州 · 实地访谈", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/05", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/06", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/07", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/08", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/09", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/10", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/11", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/12", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/13", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/14", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/15", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/16", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/17", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/18", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/19", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/20", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/21", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"},
+  {"file": "practice/22", "caption": "实践档案照片", "source": "决赛展品 · 实践照片"}
 ];

@@ -16,4 +16,4 @@
 
 GitHub Pages 的发布来源为 `main` 分支的 `/docs`。更新公开版文件并推送到 `main` 后，GitHub 会自动部署。
 
-在原项目工作区更新本地展览后，运行 `python publish-wanke-pages.py`。脚本将审核范围内的图片、脱敏图解和公开摘要导出至本仓库的 `docs/wanke/`。检查该目录的变更后提交并推送。原始调查材料、可辨认的人物照片、含个人信息的证明和账号后台截图保留在本地。
+在原项目工作区更新本地展览后，运行 `python publish-wanke-pages.py`。脚本将本地网页的 HTML、CSS、JavaScript 和素材文件原样同步到本仓库的 `docs/wanke/`。检查变更后，将该目录提交并推送到 `main`。

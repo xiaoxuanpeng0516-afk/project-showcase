@@ -6,7 +6,11 @@
 
   // The cylinder presentation is based on the React Bits Circular Carousel demo.
   // https://reactbits.dev/components/circular-carousel
-  const images = [["lesson-a", 1000, 640], ["lesson-b", 1000, 640], ["course-material", 390, 202], ["practice-evidence", 1000, 640], ["research-material", 1000, 640], ["hezhang", 1000, 640], ["nanfeng", 1000, 640]];
+  const images = [
+    ["07",1800,1012],["13",1440,810],["16",1800,1012],
+    ["20",1702,1276],["09",1440,810],["06",1800,1012],
+    ["03",1800,1350],["01",1800,895],["11",1702,1276]
+  ];
   const splash = document.querySelector(".opening-splash");
   const orbit = splash.querySelector(".opening-orbit");
   const camera = splash.querySelector(".opening-camera");
@@ -20,7 +24,7 @@
   const cards = images.map(([photo,width,height]) => {
     const card = document.createElement("div");
     card.className = "opening-photo";
-    card.style.setProperty("--opening-image", "url('assets/" + photo + ".webp')");
+    card.style.setProperty("--opening-image", "url('assets/practice/" + photo + ".webp')");
     card.style.setProperty("--opening-aspect", width / height);
     for (let index = 0; index < stripCount; index++) {
       const position = index + .5 - stripCount / 2;
