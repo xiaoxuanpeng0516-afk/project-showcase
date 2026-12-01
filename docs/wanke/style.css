@@ -257,7 +257,18 @@ main{height:100dvh}
 .cover-galaxy{
   position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none;
 }
-.opening-active:not(.opening-closing) .cover-galaxy{display:none}
+.side-rays.cover-rays{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse 88% 112% at 87% 3%,#000 13%,#000c 61%,transparent 100%);
+}
+.side-rays__canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.cover-rays:not(.has-side-rays){
+  background:conic-gradient(from 207deg at 104% -10%,transparent,
+    #ffe2a12a 13deg,#fff5d38a 17deg,transparent 23deg,#fff4cd7a 32deg,
+    transparent 37deg,#ffeeb762 43deg,transparent 57deg);
+}
+.opening-active:not(.opening-closing) :is(.cover-galaxy,.cover-rays){display:none}
 .cover-inner{
   z-index:2;
   width:min(calc(100% - 112px),1180px);

@@ -17,6 +17,7 @@
 </script>
 <script defer src="opening.js"></script>
 <script defer src="cover-galaxy.js"></script>
+<script defer src="cover-side-rays.js"></script>
 </head>
 <body>
 <div class="opening-splash" role="dialog" aria-modal="true" aria-label="实践照片开场">
@@ -37,6 +38,7 @@
 <main id="main" tabindex="-1">
 <section class="page" data-route="" aria-labelledby="home-title">
  <div class="cover scene">
+  <div class="side-rays cover-rays" aria-hidden="true"><canvas class="side-rays__canvas"></canvas></div>
   <div class="cover-ornament ornament-top" aria-hidden="true"></div>
   <div class="cover-ornament ornament-bottom" aria-hidden="true"></div>
   <canvas class="cover-galaxy" aria-hidden="true"></canvas>
