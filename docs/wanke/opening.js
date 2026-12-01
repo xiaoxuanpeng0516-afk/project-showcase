@@ -23,7 +23,7 @@
   const stripCount = 8;
   const radiusToWidth = 1.72;
   const degreesPerStrip = 180 / Math.PI / (radiusToWidth * stripCount);
-  const cards = (reduceMotion.matches ? [] : images).map(([photo,width,height]) => {
+  const cards = images.map(([photo,width,height]) => {
     const card = document.createElement("div");
     card.className = "opening-photo";
     card.style.setProperty("--opening-image", "url('assets/practice/" + photo + ".webp')");
@@ -50,6 +50,7 @@
     if (ready || finished) return;
     ready = true;
     cancelAnimationFrame(frameId);
+    drawOrbit(1, 1, 1);
     root.classList.add("opening-ready");
     skip.hidden = true;
     entry.hidden = false;
@@ -110,22 +111,29 @@
   orbit.addEventListener("pointercancel",release);
   orbit.addEventListener("lostpointercapture",release);
 
-  function play(now) {
-    start ??= now;
-    const elapsed = now - start;
-    const progress = limit(elapsed / duration,0,1);
-    const rise = 1 - (1 - limit(elapsed / 930,0,1)) ** 3;
+  function drawOrbit(progress, rise, opacity) {
     const rotation = -360 * progress + turnOffset;
     camera.style.setProperty("--opening-rise",(1 - rise) * 74 + "px");
-    orbit.style.setProperty("--opening-opacity", Math.min(1,.2 + elapsed / 420));
+    orbit.style.setProperty("--opening-opacity", opacity);
     cards.forEach((card,index) => {
       const angle = rotation + index * 360 / images.length;
       const front = (Math.cos(angle * Math.PI / 180) + 1) / 2;
       card.style.transform = "rotateY(" + angle + "deg)";
       card.style.setProperty("--opening-light",.66 + front * .34);
     });
-    if (progress === 1) showEntry();
-    else frameId = requestAnimationFrame(play);
+  }
+
+  function play(now) {
+    start ??= now;
+    const elapsed = now - start;
+    const progress = limit(elapsed / duration,0,1);
+    if (progress === 1) {
+      showEntry();
+      return;
+    }
+    const rise = 1 - (1 - limit(elapsed / 930,0,1)) ** 3;
+    drawOrbit(progress, rise, Math.min(1,.2 + elapsed / 420));
+    frameId = requestAnimationFrame(play);
   }
 
   // The reflection follows the closest edge of the button, as in Specular Button.

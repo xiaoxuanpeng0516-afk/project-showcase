@@ -866,6 +866,7 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
 
 /* Opening cylinder adapted for the exhibition's nine local photographs. */
 .opening-splash{
+  --opening-controls:clamp(84px,16dvh,124px);
   display:none;position:fixed;inset:0;z-index:100;overflow:hidden;
   opacity:1;transition:opacity .5s cubic-bezier(.42,0,.25,1);
 }
@@ -873,9 +874,10 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
 .opening-closing .opening-splash{opacity:0;pointer-events:none}
 .opening-orbit{
   --opening-width:clamp(96px,22vw,451px);
-  --opening-height:min(calc(var(--opening-width) * .94),51dvh);
+  --opening-photo-proportion:.94;
+  --opening-height:min(calc(var(--opening-width) * var(--opening-photo-proportion)),calc((100dvh - var(--opening-controls)) * .53));
   --opening-radius:calc(var(--opening-width) * 1.72);
-  position:absolute;inset:0;perspective:clamp(640px,145vw,3000px);
+  position:absolute;inset:0 0 var(--opening-controls);perspective:clamp(640px,145vw,3000px);
   perspective-origin:50% 54%;touch-action:none;cursor:grab;opacity:var(--opening-opacity,0);
 }
 .opening-orbit:active{cursor:grabbing}
@@ -910,17 +912,18 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
    https://reactbits.dev/components/specular-button */
 @property --opening-glint-x{syntax:"<percentage>";inherits:true;initial-value:12%}
 @property --opening-glint-y{syntax:"<percentage>";inherits:true;initial-value:0%}
-.opening-ready .opening-orbit{opacity:0;pointer-events:none;transition:opacity .35s}
+.opening-ready .opening-orbit{pointer-events:none}
 .opening-entry{
-  position:absolute;inset:0;display:grid;place-items:center;padding-top:min(12vh,100px);
-  background:#120f17;animation:opening-entry-in .52s ease both;
+  position:absolute;inset:auto 0 0;height:var(--opening-controls);
+  display:grid;place-items:center;padding-bottom:env(safe-area-inset-bottom,0px);
+  pointer-events:none;animation:opening-entry-in .42s ease both;
 }
 @keyframes opening-entry-in{from{opacity:0}to{opacity:1}}
 .opening-start{
-  position:relative;isolation:isolate;width:min(396px,calc(100vw - 48px));
-  min-height:clamp(76px,15vw,122px);padding:12px 22px;
-  border:1px solid #ffffff30;border-radius:clamp(26px,4.6vw,40px);
-  color:#f5f4f6;font:600 clamp(24px,5vw,40px)/1.16 system-ui,sans-serif;
+  position:relative;isolation:isolate;width:min(286px,calc(100vw - 48px));
+  pointer-events:auto;min-height:clamp(54px,8.5dvh,76px);padding:10px 22px;
+  border:1px solid #ffffff30;border-radius:clamp(18px,3.4vw,28px);
+  color:#f5f4f6;font:600 clamp(20px,3.2vw,27px)/1.16 system-ui,sans-serif;
   background:radial-gradient(ellipse 160px 90px at var(--opening-glint-x,12%) var(--opening-glint-y,0%),#ffffff0e,transparent),#1b1820;
   box-shadow:inset 0 0 0 1px #ffffff10,0 16px 42px #08070d65;
   transition:--opening-glint-x .18s ease-out,--opening-glint-y .18s ease-out,transform .2s ease-out;
@@ -934,13 +937,13 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
 .opening-start:active{transform:scale(.975)}
 .opening-start:focus-visible{outline:1px solid #ffffff85;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){
-  .opening-splash{background:#120f17;transition:none}
+  .opening-splash{transition:none}
   .opening-entry{animation:none}
-  .opening-start,.opening-ready .opening-orbit{transition:none}
+  .opening-start{transition:none}
   .opening-start:active{transform:none}
 }
 
 @media(max-width:790px){
-  .opening-orbit{--opening-width:clamp(95px,23vw,178px);--opening-height:calc(var(--opening-width) * 1.18)}
+  .opening-orbit{--opening-width:clamp(95px,23vw,178px);--opening-photo-proportion:1.18}
   .opening-camera{top:53%}
 }
