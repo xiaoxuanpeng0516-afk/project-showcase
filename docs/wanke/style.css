@@ -876,7 +876,7 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
   --opening-height:min(calc(var(--opening-width) * .94),51dvh);
   --opening-radius:calc(var(--opening-width) * 1.72);
   position:absolute;inset:0;perspective:clamp(640px,145vw,3000px);
-  perspective-origin:50% 54%;touch-action:none;cursor:grab;opacity:0;
+  perspective-origin:50% 54%;touch-action:none;cursor:grab;opacity:var(--opening-opacity,0);
 }
 .opening-orbit:active{cursor:grabbing}
 .opening-camera,.opening-photo{
@@ -905,6 +905,41 @@ body:is([data-section=""],[data-section="directory"]) .masthead :is(.menu,#navig
   position:absolute;top:clamp(15px,3vh,35px);right:clamp(15px,4vw,55px);
   padding:7px 16px;font-size:14px;
 }
+
+/* Reflective glass edge inspired by React Bits Specular Button.
+   https://reactbits.dev/components/specular-button */
+@property --opening-glint-x{syntax:"<percentage>";inherits:true;initial-value:12%}
+@property --opening-glint-y{syntax:"<percentage>";inherits:true;initial-value:0%}
+.opening-ready .opening-orbit{opacity:0;pointer-events:none;transition:opacity .35s}
+.opening-entry{
+  position:absolute;inset:0;display:grid;place-items:center;padding-top:min(12vh,100px);
+  background:#120f17;animation:opening-entry-in .52s ease both;
+}
+@keyframes opening-entry-in{from{opacity:0}to{opacity:1}}
+.opening-start{
+  position:relative;isolation:isolate;width:min(396px,calc(100vw - 48px));
+  min-height:clamp(76px,15vw,122px);padding:12px 22px;
+  border:1px solid #ffffff30;border-radius:clamp(26px,4.6vw,40px);
+  color:#f5f4f6;font:600 clamp(24px,5vw,40px)/1.16 system-ui,sans-serif;
+  background:radial-gradient(ellipse 160px 90px at var(--opening-glint-x,12%) var(--opening-glint-y,0%),#ffffff0e,transparent),#1b1820;
+  box-shadow:inset 0 0 0 1px #ffffff10,0 16px 42px #08070d65;
+  transition:--opening-glint-x .18s ease-out,--opening-glint-y .18s ease-out,transform .2s ease-out;
+}
+.opening-start::before,.opening-start::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:radial-gradient(ellipse 120px 65px at var(--opening-glint-x,12%) var(--opening-glint-y,0%),#ffffffb0,transparent);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+}
+.opening-start::after{inset:-2px;padding:4px;filter:blur(5px);opacity:.68}
+.opening-start:active{transform:scale(.975)}
+.opening-start:focus-visible{outline:1px solid #ffffff85;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+  .opening-splash{background:#120f17;transition:none}
+  .opening-entry{animation:none}
+  .opening-start,.opening-ready .opening-orbit{transition:none}
+  .opening-start:active{transform:none}
+}
+
 @media(max-width:790px){
   .opening-orbit{--opening-width:clamp(95px,23vw,178px);--opening-height:calc(var(--opening-width) * 1.18)}
   .opening-camera{top:53%}

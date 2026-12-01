@@ -11,7 +11,7 @@
 <script defer src="outcome-materials.js"></script>
 <script defer src="app.js"></script>
 <script>
- if ((!location.hash || location.hash === "#/") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ if (!location.hash || location.hash === "#/") {
    document.documentElement.classList.add("opening-active");
  }
 </script>
@@ -21,7 +21,10 @@
 <body>
 <div class="opening-splash" role="dialog" aria-modal="true" aria-label="实践照片开场">
  <div class="opening-orbit" aria-hidden="true"><div class="opening-camera"></div></div>
- <button class="jelly opening-skip" type="button">跳过开场</button>
+ <button class="jelly opening-skip" type="button">跳过轮播</button>
+ <div class="opening-entry" hidden>
+  <button class="opening-start" type="button" lang="en">Get Started</button>
+ </div>
 </div>
 <a class="skip" href="#main">跳到正文</a>
 <header class="masthead">

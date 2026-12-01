@@ -15,13 +15,15 @@
   const orbit = splash.querySelector(".opening-orbit");
   const camera = splash.querySelector(".opening-camera");
   const skip = splash.querySelector(".opening-skip");
+  const entry = splash.querySelector(".opening-entry");
+  const startButton = entry.querySelector(".opening-start");
   const pageElements = [...document.querySelectorAll("body > :is(.skip,.masthead,main)")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const duration = 6250;
   const stripCount = 8;
   const radiusToWidth = 1.72;
   const degreesPerStrip = 180 / Math.PI / (radiusToWidth * stripCount);
-  const cards = images.map(([photo,width,height]) => {
+  const cards = (reduceMotion.matches ? [] : images).map(([photo,width,height]) => {
     const card = document.createElement("div");
     card.className = "opening-photo";
     card.style.setProperty("--opening-image", "url('assets/practice/" + photo + ".webp')");
@@ -38,12 +40,22 @@
     return card;
   });
   pageElements.forEach(element => { element.inert = true; });
-  skip.focus({preventScroll:true});
-
   let frameId;
   let start;
+  let ready = false;
   let finished = false;
   let drag;
+
+  function showEntry() {
+    if (ready || finished) return;
+    ready = true;
+    cancelAnimationFrame(frameId);
+    root.classList.add("opening-ready");
+    skip.hidden = true;
+    entry.hidden = false;
+    splash.setAttribute("aria-label", "进入万课寻质");
+    startButton.focus({preventScroll:true});
+  }
 
   function finish(immediate = false) {
     if (finished) return;
@@ -53,7 +65,7 @@
     window.removeEventListener("hashchange", onRoute);
     reduceMotion.removeEventListener("change", onMotion);
     function revealTitle() {
-      root.classList.remove("opening-active","opening-closing");
+      root.classList.remove("opening-active","opening-ready","opening-closing");
       pageElements.forEach(element => { element.inert = false; });
       const activeTitle = document.querySelector(".page:not([hidden]) h1");
       if (activeTitle) {
@@ -61,7 +73,7 @@
         activeTitle.focus({preventScroll:true});
       }
     }
-    if (immediate) revealTitle();
+    if (immediate || reduceMotion.matches) revealTitle();
     else {
       root.classList.add("opening-closing");
       window.setTimeout(revealTitle,520);
@@ -69,16 +81,16 @@
   }
 
   function onKey(event) {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !ready) {
       event.preventDefault();
-      finish(true);
+      showEntry();
     }
   }
   function onRoute() {
     if (location.hash && location.hash !== "#/") finish(true);
   }
   function onMotion(event) {
-    if (event.matches) finish(true);
+    if (event.matches) showEntry();
   }
 
   const limit = (value,min,max) => Math.max(min,Math.min(max,value));
@@ -105,20 +117,43 @@
     const rise = 1 - (1 - limit(elapsed / 930,0,1)) ** 3;
     const rotation = -360 * progress + turnOffset;
     camera.style.setProperty("--opening-rise",(1 - rise) * 74 + "px");
-    orbit.style.opacity = String(Math.min(1,.2 + elapsed / 420));
+    orbit.style.setProperty("--opening-opacity", Math.min(1,.2 + elapsed / 420));
     cards.forEach((card,index) => {
       const angle = rotation + index * 360 / images.length;
       const front = (Math.cos(angle * Math.PI / 180) + 1) / 2;
       card.style.transform = "rotateY(" + angle + "deg)";
       card.style.setProperty("--opening-light",.66 + front * .34);
     });
-    if (progress === 1) finish();
+    if (progress === 1) showEntry();
     else frameId = requestAnimationFrame(play);
   }
 
-  skip.addEventListener("click",() => finish(true));
+  // The reflection follows the closest edge of the button, as in Specular Button.
+  startButton.addEventListener("pointermove", event => {
+    if (reduceMotion.matches || event.pointerType === "touch") return;
+    const box = startButton.getBoundingClientRect();
+    let x = limit(event.clientX - box.left, 0, box.width);
+    let y = limit(event.clientY - box.top, 0, box.height);
+    if (Math.min(x, box.width - x) < Math.min(y, box.height - y)) {
+      x = x < box.width / 2 ? 0 : box.width;
+    } else {
+      y = y < box.height / 2 ? 0 : box.height;
+    }
+    startButton.style.setProperty("--opening-glint-x", `${x / box.width * 100}%`);
+    startButton.style.setProperty("--opening-glint-y", `${y / box.height * 100}%`);
+  });
+  startButton.addEventListener("pointerleave", () => {
+    startButton.style.removeProperty("--opening-glint-x");
+    startButton.style.removeProperty("--opening-glint-y");
+  });
+  skip.addEventListener("click", showEntry);
+  startButton.addEventListener("click", () => finish());
   document.addEventListener("keydown",onKey);
   window.addEventListener("hashchange",onRoute);
   reduceMotion.addEventListener("change",onMotion);
-  frameId = requestAnimationFrame(play);
+  if (reduceMotion.matches) showEntry();
+  else {
+    skip.focus({preventScroll:true});
+    frameId = requestAnimationFrame(play);
+  }
 })();
